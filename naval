@@ -1,0 +1,75 @@
+#include <stdio.h>
+
+#define TAM 5
+
+int main() {
+    char tabuleiro[TAM][TAM];
+    int i, j;
+
+    
+    for (i = 0; i < TAM; i++) {
+        for (j = 0; j < TAM; j++) {
+            tabuleiro[i][j] = '~';
+        }
+    }
+
+    
+    tabuleiro[1][1] = 'X';
+    tabuleiro[2][3] = 'X';
+    tabuleiro[4][0] = 'X';
+
+    
+    printf("=== LEGENDA ===\n");
+    printf("~ = Água\n");
+    printf("X = Navio\n");
+    printf("# = Navio atingido\n");
+    printf("* = Explosão na água\n\n");
+
+    
+    printf("=== TABULEIRO INICIAL ===\n");
+    for (i = 0; i < TAM; i++) {
+        for (j = 0; j < TAM; j++) {
+            printf("%c ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+
+    
+    int linhaAlvo = 2, colunaAlvo = 2;
+    int acertou = 0; 
+
+    printf("\nHabilidade especial ativada em (%d, %d)!\n", linhaAlvo, colunaAlvo);
+
+    
+    for (i = 0; i < TAM; i++) {
+        for (j = 0; j < TAM; j++) {
+            if (i >= linhaAlvo - 1 && i <= linhaAlvo + 1 &&
+                j >= colunaAlvo - 1 && j <= colunaAlvo + 1) {
+
+                if (tabuleiro[i][j] == 'X') {
+                    tabuleiro[i][j] = '#';  
+                    acertou = 1;            
+                } else {
+                    tabuleiro[i][j] = '*';   
+                }
+            }
+        }
+    }
+
+    
+    if (acertou)
+        printf("\n💥 Acertou um navio!\n");
+    else
+        printf("\n🌊 Nenhum navio foi atingido.\n");
+
+    
+    printf("\n=== TABULEIRO APÓS EXPLOSÃO ===\n");
+    for (i = 0; i < TAM; i++) {
+        for (j = 0; j < TAM; j++) {
+            printf("%c ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
